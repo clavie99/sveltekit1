@@ -1,0 +1,42 @@
+{
+  "conf": {
+    "headers": [
+      {
+        "source": "/_app/immutable/*",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, immutable, max-age=31536000"
+          }
+        ]
+      }
+    ],
+    "ssr404": true,
+    "redirects": [
+      {
+        "source": "/about/",
+        "destination": "/about",
+        "statusCode": 308
+      }
+    ]
+  },
+  "frameworkRoutes": [
+    {
+      "regexPath": "^/",
+      "isStatic": true
+    },
+    {
+      "regexPath": "^/about",
+      "isStatic": true
+    },
+    {
+      "regexPath": "^/(__data.json)?"
+    },
+    {
+      "regexPath": "^/about(/__data.json)?"
+    },
+    {
+      "regexPath": "^/todos(/__data.json)?"
+    }
+  ]
+}
